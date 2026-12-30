@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Tiêu đề & mô tả hiện ra khi gửi link qua Zalo / Messenger -->
+  <title>Gửi em, trước thềm 2027</title>
+  <meta property="og:title" content="Có một món quà năm mới đang đợi em">
+  <meta property="og:description" content="Mở cửa bước sang 2027 cùng nhau nhé.">
+  <meta name="description" content="Một món quà năm mới 2027.">
+  <!-- Không cho Google lập chỉ mục trang riêng tư này -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B1026">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23F5D08A' d='M12 21C5 15 2 11.5 2 7.8A5.3 5.3 0 0 1 12 5.3 5.3 5.3 0 0 1 22 7.8C22 11.5 19 15 12 21z'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@500;700&family=Playfair+Display:wght@500;700&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!--
+    Tên người yêu, caption ảnh, bức thư, voucher: sửa ở phần CONFIG đầu file script.js.
+    Trong file này, các chỗ viết {em} {anh} {ten} sẽ tự được thay bằng giá trị trong CONFIG.
+  -->
+
+  <!-- Bầu trời dùng chung cho cả 4 màn -->
+  <canvas id="sky" class="canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworks" class="canvas" aria-hidden="true"></canvas>
+  <div id="lanterns" aria-hidden="true"></div>
+
+  <button id="backBtn" class="round-btn round-btn--left" type="button" aria-label="Quay lại màn trước" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button id="musicBtn" class="round-btn round-btn--right" type="button" aria-label="Tắt nhạc" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="slash" d="M4 4l16 16"/></svg>
+  </button>
+
+  <main>
+    <!-- ===== MÀN 1: CÁNH CỬA BƯỚC VÀO 2027 ===== -->
+    <section class="scene scene-door active" id="scene1" aria-labelledby="heroTitle">
+      <div class="scene-inner">
+        <header class="hero-text">
+          <p class="hand" data-t>Gửi {ten},</p>
+          <h1 id="heroTitle" tabindex="-1" data-t>Cửa sang 2027 sắp mở rồi, {em} ơi</h1>
+        </header>
+
+        <div class="door" id="door">
+          <div class="door-floor"></div>
+          <div class="door-frame">
+            <div class="door-light"><span>2027</span></div>
+            <div class="leaf leaf-l">
+              <div class="unit"><b id="cdDays">00</b><span>ngày</span></div>
+              <div class="unit"><b id="cdMinutes">00</b><span>phút</span></div>
+            </div>
+            <div class="leaf leaf-r">
+              <div class="unit"><b id="cdHours">00</b><span>giờ</span></div>
+              <div class="unit"><b id="cdSeconds">00</b><span>giây</span></div>
+            </div>
+          </div>
+        </div>
+
+        <button id="openGift" class="btn btn-gold btn-glow" type="button">Mở món quà năm mới</button>
+      </div>
+    </section>
+
+    <!-- ===== MÀN 2: TUA LẠI 2026 (ảnh được tạo từ CONFIG.photos) ===== -->
+    <section class="scene scene-gallery" id="scene2" aria-labelledby="galleryTitle" inert>
+      <div class="scene-inner">
+        <header>
+          <h2 id="galleryTitle" tabindex="-1">Tua lại 2026 một chút</h2>
+          <p class="lead">Mỗi tấm ảnh có vài dòng ở mặt sau. Lật lên xem nhé.</p>
+        </header>
+        <ul class="gallery" id="gallery"></ul>
+        <button class="btn btn-gold" type="button" data-goto="3">Tiếp tục hành trình</button>
+      </div>
+    </section>
+
+    <!-- ===== MÀN 3: PHÁO HOA & ĐÈN TRỜI ===== -->
+    <section class="scene scene-sky" id="scene3" aria-labelledby="skyTitle" inert>
+      <div class="scene-inner">
+        <header>
+          <h2 id="skyTitle" tabindex="-1">Bầu trời này là của tụi mình</h2>
+          <p class="lead">Chạm lên trời để bắn pháo hoa.</p>
+        </header>
+        <div class="wish-panel">
+          <form id="wishForm" autocomplete="off" novalidate>
+            <label class="sr-only" for="wishInput">Điều ước của tụi mình</label>
+            <input id="wishInput" type="text" maxlength="70" enterkeyhint="send" placeholder="Nhập một điều ước cho tụi mình năm 2027...">
+            <button class="btn btn-gold" type="submit">Thả đèn trời</button>
+          </form>
+          <p id="wishStatus" class="wish-status" role="status"></p>
+          <button class="btn btn-quiet" type="button" data-goto="4" data-t>Đọc thư {anh} viết</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MÀN 4: PHONG BÌ & BỨC THƯ (nội dung thư ở CONFIG.letter) ===== -->
+    <section class="scene scene-letter" id="scene4" aria-labelledby="letterTitle" inert>
+      <div class="scene-inner">
+        <header id="letterHead">
+          <h2 id="letterTitle" tabindex="-1" data-t>Có thư cho {em}</h2>
+          <p class="lead">Chạm vào phong bì để mở.</p>
+        </header>
+
+        <button id="envelope" class="envelope" type="button" aria-label="Mở phong bì thư">
+          <span class="env-back"></span>
+          <span class="env-sheet"></span>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
+          <span class="env-seal">
+            <svg viewBox="0 0 100 92" aria-hidden="true">
+              <path class="wax" d="M50 89C20 67 4 49 4 29 4 14 15 4 28 4c10 0 18 5 22 14C54 9 62 4 72 4c13 0 24 10 24 25 0 20-16 38-46 60z"/>
+              <path class="wax-line" d="M50 75C27 58 15 44 15 30c0-9 6-15 14-15 9 0 16 6 21 17 5-11 12-17 21-17 8 0 14 6 14 15 0 14-12 28-35 45z"/>
+            </svg>
+          </span>
+        </button>
+
+        <article id="letter" class="letter" hidden>
+          <div id="letterBody" class="letter-body"></div>
+          <p id="letterHint" class="letter-hint">Chạm vào thư để hiện hết</p>
+          <button id="openVoucher" class="btn btn-red" type="button" hidden>Mở lì xì đầu năm</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== VOUCHER (nội dung ở CONFIG.voucher) ===== -->
+  <dialog id="voucher" class="voucher" aria-labelledby="voucherTitle">
+    <h2 id="voucherTitle"></h2>
+    <ul id="voucherItems"></ul>
+    <div class="voucher-stub">
+      <img id="voucherQr" alt="Mã QR" hidden>
+      <div>
+        <p id="voucherSponsor" class="hand"></p>
+        <p id="voucherNote" class="voucher-note"></p>
+      </div>
+    </div>
+    <button id="closeVoucher" class="btn btn-gold" type="button">Cất voucher</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
